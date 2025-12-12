@@ -1,0 +1,29 @@
+Reflection — MiniExprLang (A2)
+
+For this project I implemented a small arithmetic expression language in Python, following the required workflow 
+
+of defining a BNF grammar and then implementing a tokenizer, parser, and evaluator.
+
+The most important design choice was using a recursive-descent parser that mirrors the BNF grammar.
+
+ I structured the parser into multiple functions (expression, term, power, unary, primary) to enforce 
+
+operator precedence cleanly. This also made the implementation easier to debug, because each function 
+
+corresponds to a specific grammar rule.
+
+	Handling exponentiation correctly was a key learning point. Exponentiation is right-associative, 
+
+so the grammar and parser needed to reflect that (parsing power recursively on the right). Without that, 
+
+expressions like 2^3^2 would be evaluated incorrectly. Testing was done using a small automated test runner 
+
+that reads valid cases (expression=expected) and invalid cases (expressions that should raise errors). This
+
+ helped confirm that both normal behavior and error handling worked as intended.
+
+If I had more time, I would add variables and built-in functions, and improve error messages to show a caret 
+
+indicator under the exact input position. However, the current project meets the requirements for A2: formal grammar,
+
+ tokenizer, parser, evaluator, precedence handling, mixed int/float arithmetic, error reporting, and test coverage.
